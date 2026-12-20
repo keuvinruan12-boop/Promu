@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10182d"><title>Prumo — Beta 0.9</title>
+<style>
+:root{--bg:#0b1020;--surface:#111b31;--surface2:#172541;--line:#263958;--text:#f3f6ff;--muted:#9eacc7;--accent:#9ab4ff;--accent2:#b7a3ff;--good:#73d9b0;--warn:#ffd28a;--shadow:0 18px 50px #03081780}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#253967 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer} .hidden{display:none!important}
+.top{max-width:1180px;margin:auto;padding:22px 22px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#10182d;font-weight:900;font-size:20px;box-shadow:0 8px 25px #819dff55}
+.brand b{font-size:20px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px}
+.pill{border:1px solid #41577e;color:#c6d4f5;border-radius:999px;padding:6px 10px;font-size:11px;letter-spacing:1px}
+.shell{max-width:1180px;margin:auto;padding:10px 22px 40px;display:grid;grid-template-columns:225px minmax(0,1fr);gap:22px}
+.sidebar{background:#101a2eaa;border:1px solid var(--line);border-radius:22px;padding:12px;height:max-content;position:sticky;top:12px}
+.navbtn{width:100%;text-align:left;padding:12px 13px;margin:3px 0;border:0;border-radius:12px;background:transparent;color:var(--muted);font-weight:600}
+.navbtn span{display:inline-block;width:26px}.navbtn.active,.navbtn:hover{background:linear-gradient(100deg,#293e67,#1a2a49);color:white}
+.sidefoot{border-top:1px solid var(--line);margin-top:12px;padding:14px 10px 4px;color:var(--muted);font-size:12px}
+main{min-width:0}.page{display:none}.page.active{display:block}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(27px,4vw,39px);line-height:1.12;margin:8px 0}h2{font-size:23px;margin:0 0 6px}h3{margin:0 0 8px;font-size:17px}
+p{margin:7px 0}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.hero{border:1px solid color-mix(in srgb,var(--accent) 55%,#344c78);border-radius:24px;padding:26px;background:linear-gradient(115deg,#1c3155,#17223d 60%,#27284a);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #9ab4ff30;border-radius:50%;right:-70px;top:-90px;box-shadow:0 0 0 25px #9ab4ff08,0 0 0 55px #9ab4ff06}
+.hero p{max-width:560px;color:#c2cde3}.hero .btn{position:relative;z-index:1}
+.btn{border:1px solid #455d87;background:#243858;color:white;padding:10px 15px;border-radius:12px;font-weight:700}
+.btn.primary{background:linear-gradient(120deg,var(--accent),#c2b4ff);color:#11182b;border:0}
+.btn.ghost{background:transparent;color:#c9d5ee}.btn.danger{border-color:#744a60;color:#ffc2d0;background:#382033}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0}
+.card{background:linear-gradient(155deg,#15223b,#111a2d);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 8px 25px #03081730}
+.metric{font-size:29px;font-weight:800;letter-spacing:-1px}.metriclabel{font-size:12px;color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tile{border:1px solid var(--line);border-radius:17px;padding:16px;background:#121e34;transition:.2s}.tile:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 28px #02081755}
+.tileicon{width:38px;height:38px;border-radius:12px;background:#263b60;display:grid;place-items:center;font-size:19px;margin-bottom:12px}
+input,select{background:#0c1527;color:var(--text);border:1px solid #344663;border-radius:11px;padding:12px;width:100%;outline:none}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #9ab4ff20}
+label{display:block;color:#c0cbe0;font-size:13px;margin:10px 0 5px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chip{display:inline-block;border:1px solid #344967;color:#b9c9e9;border-radius:999px;padding:5px 9px;font-size:11px;margin:3px}
+.listitem{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.bar{height:9px;background:#283854;border-radius:20px;overflow:hidden}.bar i{height:100%;display:block;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:20px}
+.subjectbtn{padding:9px 12px;margin:4px;border:1px solid #354b6d;border-radius:11px;background:#182844;color:#dce6ff}
+.subjectbtn.active{background:#9ab4ff;color:#10182d;border-color:#9ab4ff;font-weight:800}
+.notice{border:1px solid #665b3c;background:#2b281e;color:#f5dba2;padding:12px;border-radius:12px;font-size:12px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.authwrap{max-width:680px;margin:6vh auto;padding:0 18px}.authbox{padding:26px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#172541,#10192d);box-shadow:var(--shadow)}
+.choice{border:1px solid #354b6d;background:#111d33;border-radius:14px;padding:14px;margin:8px 0;display:block;cursor:pointer}.choice:has(input:checked){border-color:var(--accent);background:#1b2c4d}.choice input{width:auto;margin-right:8px}
+.error{color:#ff9aab;font-size:13px}.success{color:var(--good);font-size:13px}
+.adminchart{display:flex;align-items:end;gap:12px;height:150px;padding:12px 8px 0;border-bottom:1px solid #40516d}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px}.barcol i{display:block;width:min(34px,70%);background:linear-gradient(180deg,#b6a6ff,#779dff);border-radius:8px 8px 2px 2px;min-height:2px}.barcol small{font-size:10px;color:var(--muted)}
+.bottomnav{display:none}
+@media(max-width:780px){.shell{display:block;padding:8px 14px 90px}.sidebar{display:none}.top{padding:16px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.bottomnav{display:flex;position:fixed;z-index:5;bottom:0;left:0;right:0;background:#101a2df2;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));justify-content:space-around;backdrop-filter:blur(15px)}.bottomnav button{background:transparent;border:0;color:var(--muted);font-size:10px;padding:5px}.bottomnav button.active{color:var(--accent)}.bottomnav b{display:block;font-size:19px}.hero{padding:21px}.formgrid,.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.cards{grid-template-columns:1fr 1fr}.metric{font-size:24px}.top{align-items:flex-start}.pill{font-size:9px}}
+
+/* Redesign visual inspirado na referência: academia digital azul e glassmorphism */
+:root{--bg:#06172b;--surface:#0c2340;--surface2:#12345a;--line:#24496e;--accent:#24a8ff;--accent2:#55d7ff;--shadow:0 18px 44px #00101f99}
+body{background:radial-gradient(ellipse at 8% 0%,#1466a5 0,transparent 32%),radial-gradient(ellipse at 100% 18%,#0d4f89 0,transparent 34%),linear-gradient(145deg,#06182d,#071326 55%,#04101f);background-attachment:fixed}
+.top{max-width:1240px;padding-top:20px}
+.logo{background:linear-gradient(135deg,#28b5ff,#1267c8);color:white;border-radius:15px;box-shadow:0 8px 24px #168eea66}
+.brand b{letter-spacing:1px;text-transform:lowercase}
+.pill{background:#0b2744aa;border-color:#2872a5;color:#c9eaff}
+.shell{max-width:1240px;gap:18px}
+.sidebar{background:#081d34c9;border-color:#1d456b;backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.navbtn{border-radius:14px}.navbtn.active,.navbtn:hover{background:linear-gradient(100deg,#087ac7,#124a7c);box-shadow:0 8px 22px #006db344}
+.hero{background:linear-gradient(115deg,#0d4776,#0c2e51 58%,#102b54);border-color:#267bb4;box-shadow:0 18px 50px #00101f99}
+.hero:after{border-color:#a5e3ff40;box-shadow:0 0 0 25px #9adfff0a,0 0 0 55px #9adfff08}
+.hero p{color:#c6e5fa}
+.btn{border-color:#28618e;background:#12385c;border-radius:13px}
+.btn.primary{background:linear-gradient(120deg,#28b7ff,#1684e5);color:white;box-shadow:0 7px 22px #078be955}
+.btn.ghost{background:#0b2744;color:#cceaff}
+.card,.tile{background:linear-gradient(150deg,#102d4dce,#091d34ed);border-color:#1e4b72;backdrop-filter:blur(12px);border-radius:20px}
+.tile:hover{border-color:#28aaff;box-shadow:0 14px 30px #00101f88}
+.metric{color:#e6f6ff}
+.tileicon{background:linear-gradient(135deg,#145b91,#102f55);border:1px solid #286b9d}
+input,select{background:#071a30;border-color:#235077}
+.subjectbtn{background:#0d2c4c;border-color:#24577e}
+.subjectbtn.active{background:#168fe0;color:white;border-color:#35b9ff}
+.bar{background:#173a5a}.bar i{background:linear-gradient(90deg,#20b6ff,#5ce0ff)}
+.choice{background:#0b2541;border-color:#245276}
+.choice:has(input:checked){background:#10436b;border-color:#35baff}
+.bottomnav{background:#061a30ed;border-color:#1b4b72;backdrop-filter:blur(22px);box-shadow:0 -10px 30px #00101f88}
+.bottomnav button.active{color:#43bdff}
+.home-greeting{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3bc5ff,#174d9a);border:2px solid #8bdcff;color:white;font-weight:800}
+.home-feature{position:relative;overflow:hidden;min-height:205px;padding:20px;border-radius:22px;border:1px solid #2a7db2;background:linear-gradient(115deg,#0b3154,#0b2440 60%,#102d54);box-shadow:var(--shadow)}
+.feature-art{height:108px;border-radius:15px;margin:12px 0;background:radial-gradient(circle at 70% 42%,#7be6ff 0 2%,transparent 3%),radial-gradient(circle at 58% 55%,#28aaff 0 3%,transparent 4%),radial-gradient(circle at 76% 65%,#55d5ff 0 2%,transparent 3%),linear-gradient(135deg,#063c68,#0b80bd 45%,#092444);position:relative;overflow:hidden}
+.feature-art:before,.feature-art:after{content:"";position:absolute;border:1px solid #9deaff77;transform:rotate(30deg);width:115px;height:115px;border-radius:24px;right:18%;top:-25px;box-shadow:0 0 30px #28baff66}
+.feature-art:after{width:75px;height:75px;right:42%;top:25px;border-color:#d4f8ff88}
+.category-row{display:flex;gap:8px;overflow:auto;padding:4px 0 10px;scrollbar-width:none}
+.category-row .chip{white-space:nowrap;padding:7px 13px;background:#0c2d4c;border-color:#235b83}
+.category-row .chip:first-child{background:#168bd3;color:white;border-color:#2ab8ff}
+@media(max-width:780px){
+ .top{padding:15px 16px}.shell{padding:5px 14px 100px}
+ .top .row{gap:6px}.top .pill{display:none}.top .btn{padding:8px 10px;font-size:12px}
+ .hero{padding:20px;border-radius:22px}
+ .cards{gap:9px;margin:12px 0}.card{padding:14px}
+ .bottomnav{padding:8px 3px calc(8px + env(safe-area-inset-bottom))}
+ .bottomnav button{min-width:0;flex:1;font-size:9px}
+ .bottomnav b{font-size:20px;margin-bottom:2px}
+ .home-feature{padding:16px}
+}
+
+
+/* Paletas completas: todos os destaques acompanham a família escolhida */
+:root{--theme-deep:#082d50;--theme-mid:#0d4776;--theme-line:#267bb4}
+.palette-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.swatch{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:#0a2038;color:var(--text);font-size:12px}
+.swatch i{width:18px;height:18px;border-radius:50%;background:var(--sw);box-shadow:0 0 0 2px #ffffff22;display:block}
+#settings h4{margin:14px 0 5px;color:var(--muted);font-size:12px}
+.hero{background:linear-gradient(115deg,var(--theme-mid),var(--theme-deep) 65%,color-mix(in srgb,var(--theme-mid) 70%,#101b35));border-color:var(--theme-line)}
+.btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#071526}
+.logo{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 35%,transparent)}
+.navbtn.active,.navbtn:hover{background:linear-gradient(100deg,var(--theme-mid),var(--theme-deep))}
+.tile:hover{border-color:var(--accent)}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.subjectbtn.active{background:var(--accent);border-color:var(--accent);color:#071526}
+.bar i{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.choice:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--theme-mid) 48%,#0b2541)}
+.bottomnav button.active{color:var(--accent)}
+.feature-art{background:radial-gradient(circle at 70% 42%,var(--accent2) 0 2%,transparent 3%),radial-gradient(circle at 58% 55%,var(--accent) 0 3%,transparent 4%),linear-gradient(135deg,var(--theme-deep),var(--theme-mid) 55%,#092444)}
+
+</style></head>
+<body>
+<div id="onboarding" class="authwrap hidden">
+ <div class="top" style="padding:0 0 18px"><div class="brand"><div class="logo">P</div><div><b>prumo</b><small>APRENDER • PRATICAR • EVOLUIR</small></div></div><span class="pill">BETA 0.9</span></div>
+ <div class="authbox">
+  <div class="eyebrow">Vamos começar</div><h1>Seu caminho começa aqui.</h1><p class="muted">Crie seu perfil para organizar os conteúdos do jeito certo para você.</p>
+  <label>Como podemos chamar você?</label><input id="newName" placeholder="Seu nome ou apelido">
+  <label>Escolha seu perfil de estudo</label>
+  <select id="profileType" onchange="updateProfileType()">
+   <option value="school">6º ano</option>
+   <option value="school">7º ano</option>
+   <option value="school" selected>8º ano</option>
+   <option value="school">9º ano</option>
+   <option value="school">1º ano do Ensino Médio</option>
+   <option value="school">2º ano do Ensino Médio</option>
+   <option value="school">3º ano do Ensino Médio</option>
+   <option value="contest">Concursante — preparação para concursos</option>
+   <option value="courses">Cursos livres — sem ano escolar</option>
+   <option value="neutral">Neutro — sem idade ou série específica</option>
+  </select>
+
+  <label>O que deseja estudar primeiro?</label><select id="newGoal"><option>Melhorar meu desempenho</option><option>Preparação para concursos no futuro</option><option>Tecnologia e programação</option><option>Administração e negócios</option><option>Educação financeira</option><option>Vários assuntos</option></select>
+  <button class="btn primary" style="width:100%;margin-top:14px" onclick="createProfile()">Criar meu perfil →</button><p id="onboardMsg" class="error"></p>
+  <p class="small">Perfil local de demonstração: não exige e-mail. Seus dados ficam neste navegador.</p>
+ </div>
+</div>
+<div id="app" class="hidden">
+ <header class="top"><div class="brand"><div class="logo">P</div><div><b>prumo</b><small>APRENDER • PRATICAR • EVOLUIR</small></div></div><div class="row"><span class="pill">BETA 0.9</span><button class="btn ghost" onclick="go('settings')">⚙ Configurações</button><button class="btn ghost" onclick="switchProfile()">Trocar perfil</button></div></header>
+ <div class="shell">
+  <aside class="sidebar"><div class="small" style="padding:10px">ESPAÇO DE APRENDIZAGEM</div>
+   <button class="navbtn active" data-page="home"><span>⌂</span> Visão geral</button>
+   <button class="navbtn" data-page="school"><span>▤</span> Área escolar</button>
+   <button class="navbtn" data-page="courses"><span>✦</span> Cursos livres</button>
+   <button class="navbtn" data-page="contest"><span>◎</span> Prumo Aprova</button>
+   <button class="navbtn" data-page="planner"><span>▦</span> Meu cronograma</button>
+   <button class="navbtn" data-page="settings"><span>⚙</span> Configurações</button>
+   <button class="navbtn" data-page="finance"><span>◇</span> Educação financeira</button>
+   <div class="sidefoot">Seu progresso acompanha seu perfil neste aparelho.</div>
+  </aside>
+  <main>
+   <section class="page active" id="home">
+    <div class="home-greeting"><div class="avatar" id="homeAvatar">P</div><div><div class="small">SEU ESPAÇO DE APRENDIZAGEM</div><h2 id="welcome" style="margin:0">Olá! Vamos avançar?</h2><p id="welcomeDesc" class="small">Pronto para aprender hoje?</p></div></div>
+    <div class="home-feature"><div class="row between"><span class="eyebrow">Continue aprendendo</span><span class="chip">EM DESTAQUE</span></div><h2>Seu próximo grande passo começa aqui.</h2><p>Retome suas aulas, descubra novos cursos e acompanhe sua evolução.</p><div class="feature-art" aria-hidden="true"></div><button class="btn primary" onclick="go('school')">▶ Explorar conteúdos</button></div>
+    <div class="sectionhead"><div><div class="eyebrow">Explore</div><h2>Encontre seu caminho</h2></div></div>
+    <div class="category-row"><span class="chip">Todos</span><span class="chip">Escola</span><span class="chip">Tecnologia</span><span class="chip">Concursos</span><span class="chip">Negócios</span></div>
+    <div class="cards"><div class="card"><div class="metric" id="statDone">0</div><div class="metriclabel">AULAS CONCLUÍDAS</div></div><div class="card"><div class="metric" id="statQuestions">0</div><div class="metriclabel">QUESTÕES RESPONDIDAS</div></div><div class="card"><div class="metric" id="statAccuracy">—</div><div class="metriclabel">TAXA DE ACERTO</div></div></div>
+    <div class="sectionhead"><div><div class="eyebrow">Continue de onde parou</div><h2>Suas áreas de estudo</h2></div></div>
+    <div class="grid2"><div class="tile"><div class="tileicon">📘</div><h3>Área escolar</h3><p class="small">Matérias organizadas do 6º ano ao Ensino Médio.</p><button class="btn" onclick="go('school')">Abrir área</button></div><div class="tile"><div class="tileicon">💻</div><h3>Cursos livres</h3><p class="small">Tecnologia, inglês, negócios e muito mais.</p><button class="btn" onclick="go('courses')">Explorar cursos</button></div><div class="tile"><div class="tileicon">🎓</div><h3>Prumo Aprova</h3><p class="small">Prepare sua base para futuras oportunidades.</p><button class="btn" onclick="go('contest')">Acessar área</button></div><div class="tile"><div class="tileicon">📅</div><h3>Meu cronograma</h3><p class="small">Organize suas sessões e acompanhe sua rotina.</p><button class="btn" onclick="go('planner')">Ver cronograma</button></div></div>
+   </section>
+   <section class="page" id="school"><div class="eyebrow">Aprendizagem escolar</div><h1>Matérias por ano</h1><p class="muted" id="schoolIntro">Selecione um ano para ver apenas as matérias daquela etapa.</p>
+    <label>Ano escolar</label><select id="gradeSelect" onchange="renderSubjects()"><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option><option>1º ano do Ensino Médio</option><option>2º ano do Ensino Médio</option><option>3º ano do Ensino Médio</option></select>
+    <div class="card"><div class="eyebrow">Disciplinas desta etapa</div><div id="subjectList"></div></div>
+    <div class="card" id="lessonCard"><h3>Escolha uma matéria</h3><p class="muted">As aulas e atividades aparecerão aqui.</p></div>
+    <p class="small">A grade pode variar conforme a rede de ensino e o currículo local. Esta beta apresenta uma organização inicial e editável.</p>
+   </section>
+   <section class="page" id="courses"><div class="eyebrow">Aprendizado sem série escolar</div><h1>Cursos livres</h1><p class="muted">Trilhas para aprender por interesse, no seu ritmo e sem idade escolar definida.</p><div class="grid2" id="courseTiles"></div>
+    <div class="sectionhead"><div><div class="eyebrow">Trilha personalizada</div><h2>Escolha seu nível</h2><p class="small">Cada curso tem uma trilha própria. Complete as aulas e atividades para avançar.</p></div></div>
+    <div class="card"><label>Curso</label><select id="courseTrack" onchange="renderTrack('course')"></select><div id="courseTrackPanel"></div></div>
+   </section>
+   <section class="page" id="contest"><div class="eyebrow">Preparação e oportunidades</div><h1>Prumo Aprova</h1><p class="muted">Construa uma base sólida, conheça áreas profissionais e pratique por assunto.</p>
+    <div class="hero" style="margin:16px 0"><div class="eyebrow">Central de preparação</div><h2>Comece pela base. Avance com estratégia.</h2><p>Organize seus estudos por área, matéria e nível. Confira sempre os requisitos no edital oficial de cada seleção.</p><div class="row"><span class="chip">Teoria</span><span class="chip">Questões</span><span class="chip">Revisão</span><span class="chip">Simulados</span></div></div>
+    <div class="sectionhead"><div><h2>Áreas de concursos</h2><p class="small">Explore as principais áreas de atuação.</p></div></div><div class="grid2" id="careerGrid"></div>
+    <div class="sectionhead"><div><h2>Seu nível de preparação</h2><p class="small">Escolha a área de concurso e descubra por onde começar.</p></div></div>
+    <div class="card"><label>Tipo de concurso</label><select id="contestTrack" onchange="renderTrack('contest')"></select><div id="contestTrackPanel"></div></div>
+    <div class="sectionhead"><div><h2>Central de matérias</h2><p class="small">Conteúdos comuns em diferentes seleções.</p></div></div><div class="card" id="contestSubjects"></div>
+    <div class="sectionhead"><div><h2>Questão do dia</h2><p class="small">Exercite interpretação e conhecimentos básicos.</p></div></div>
+    <div class="card"><span class="chip">Língua Portuguesa • Básico</span><h3>Leia a frase: “Os candidatos chegaram cedo ao local.” Qual palavra indica uma característica dos candidatos?</h3><div id="contestOptions"><label class="choice"><input type="radio" name="cq" value="a"> chegaram</label><label class="choice"><input type="radio" name="cq" value="b"> candidatos</label><label class="choice"><input type="radio" name="cq" value="c"> cedo</label><label class="choice"><input type="radio" name="cq" value="d"> Não há característica indicada</label></div><button class="btn primary" onclick="answerContest()">Corrigir questão</button><p id="contestFeedback" aria-live="polite"></p></div>
+    <div class="notice">Editais, prazos, salários e requisitos mudam. Esta versão beta não consulta concursos em tempo real: confirme sempre as informações no site oficial da banca ou do órgão público.</div>
+   </section>
+   <section class="page" id="planner"><div class="eyebrow">Organização pessoal</div><h1>Meu cronograma</h1><p class="muted">Monte uma rotina flexível. Você pode alterar ou remover cada sessão.</p><div class="card"><div class="formgrid"><div><label>Atividade</label><input id="planName" placeholder="Ex.: Raciocínio lógico"></div><div><label>Dia</label><select id="planDay"><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option><option>Sábado</option><option>Domingo</option></select></div><div><label>Duração em minutos</label><input id="planMinutes" type="number" value="30" min="5"></div><div style="display:flex;align-items:end"><button class="btn primary" style="width:100%" onclick="addPlan()">Adicionar sessão</button></div></div></div><div class="card" id="planList"></div></section>
+   <section class="page" id="finance"><div class="eyebrow">Conhecimento para a vida</div><h1>Educação financeira</h1><p class="muted">Aprenda conceitos antes de tomar decisões. Aqui tudo é educativo e simulado.</p><div class="grid2"><div class="tile"><div class="tileicon">🧾</div><h3>Orçamento</h3><p class="small">Receitas, despesas, metas e planejamento.</p></div><div class="tile"><div class="tileicon">📈</div><h3>Investimentos</h3><p class="small">Risco, retorno, diversificação e funcionamento do mercado.</p></div><div class="tile"><div class="tileicon">🏦</div><h3>Economia</h3><p class="small">Inflação, juros e sistema financeiro.</p></div><div class="tile"><div class="tileicon">💡</div><h3>Empreendedorismo</h3><p class="small">Ideias, modelos de negócio e inovação.</p></div></div><div class="notice">Carteira demonstrativa apenas. Não movimenta dinheiro real nem recomenda investimentos.</div></section>
+
+   <section class="page" id="settings">
+    <div class="eyebrow">Personalização</div><h1>Configurações</h1>
+    <p class="muted">Deixe o Prumo com a sua identidade. Suas escolhas ficam salvas neste aparelho.</p>
+    <div class="card"><h3>🌐 Idioma</h3><label for="languageSelect">Idioma da interface</label>
+     <select id="languageSelect" onchange="setLanguage(this.value)">
+      <option value="pt-BR">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option>
+     </select><p class="small">A navegação muda de idioma. Alguns conteúdos didáticos permanecem no idioma original.</p></div>
+    <div class="card" style="margin-top:14px"><h3>🎨 Paleta de cores</h3><p class="small">Escolha uma família e depois um tom. A mudança atualiza os detalhes, botões, destaques e gradientes do Prumo.</p>
+     <h4>Azuis</h4><div class="palette-row"><button class="swatch" style="--sw:#087cff" onclick="setPalette('blue-electric')"><i></i>Azul elétrico</button><button class="swatch" style="--sw:#00c9e8" onclick="setPalette('blue-cyan')"><i></i>Azul ciano</button><button class="swatch" style="--sw:#12345a" onclick="setPalette('blue-dark')"><i></i>Azul escuro</button></div>
+     <h4>Vermelhos</h4><div class="palette-row"><button class="swatch" style="--sw:#681b36" onclick="setPalette('red-wine')"><i></i>Vinho</button><button class="swatch" style="--sw:#d94b62" onclick="setPalette('red-light')"><i></i>Vermelho claro</button><button class="swatch" style="--sw:#ff8290" onclick="setPalette('red-soft')"><i></i>Rosa avermelhado</button></div>
+     <h4>Amarelos</h4><div class="palette-row"><button class="swatch" style="--sw:#a87908" onclick="setPalette('yellow-gold')"><i></i>Dourado</button><button class="swatch" style="--sw:#e8b928" onclick="setPalette('yellow-bright')"><i></i>Amarelo vivo</button><button class="swatch" style="--sw:#ffe08a" onclick="setPalette('yellow-soft')"><i></i>Amarelo suave</button></div>
+     <h4>Cor personalizada</h4><div class="row"><input id="accentPicker" type="color" value="#087cff" style="width:76px;height:48px;padding:4px" onchange="setAccent(this.value)"><span class="small">Escolha qualquer outra cor.</span></div><p class="small" id="paletteStatus" aria-live="polite">Paleta azul elétrico selecionada.</p></div>
+    <div class="card" style="margin-top:14px"><h3>🔔 Notificações</h3><p class="small">Ative a permissão. Notificações programadas com o site fechado exigem serviço de envio em segundo plano.</p>
+     <button class="btn primary" onclick="enableNotifications()">Ativar permissão</button><p id="notifyStatus" class="small" aria-live="polite"></p></div>
+    <div class="notice">Esta beta salva os dados neste navegador. Não há login nem sincronização automática entre aparelhos.</div>
+   </section>
+
+  </main>
+ </div>
+ <div class="bottomnav"><button class="active" data-page="home"><b>⌂</b>Início</button><button data-page="school"><b>▤</b>Escola</button><button data-page="courses"><b>✦</b>Cursos</button><button data-page="contest"><b>◎</b>Aprova</button><button data-page="planner"><b>▦</b>Plano</button><button data-page="settings"><b>⚙</b>Ajustes</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id), read=(k,d)=>{try{return JSON.parse(localStorage.getItem('prumo2_'+k))??d}catch{return d}}, save=(k,v)=>localStorage.setItem('prumo2_'+k,JSON.stringify(v));
+let profile=read('profile',null), plans=read('plans',[]), completed=read('completed',[]), logs=read('logs',[]);
+const curricula={
+'6º ano':['Língua Portuguesa','Matemática','Ciências','História','Geografia','Língua Inglesa','Arte','Educação Física'],
+'7º ano':['Língua Portuguesa','Matemática','Ciências','História','Geografia','Língua Inglesa','Arte','Educação Física'],
+'8º ano':['Língua Portuguesa','Matemática','Ciências','História','Geografia','Língua Inglesa','Arte','Educação Física'],
+'9º ano':['Língua Portuguesa','Matemática','Ciências','História','Geografia','Língua Inglesa','Arte','Educação Física'],
+'1º ano do Ensino Médio':['Língua Portuguesa','Literatura','Matemática','Biologia','Química','Física','História','Geografia','Língua Inglesa','Filosofia','Sociologia','Educação Física','Arte'],
+'2º ano do Ensino Médio':['Língua Portuguesa','Literatura','Matemática','Biologia','Química','Física','História','Geografia','Língua Inglesa','Filosofia','Sociologia','Educação Física','Arte'],
+'3º ano do Ensino Médio':['Língua Portuguesa','Literatura','Matemática','Biologia','Química','Física','História','Geografia','Língua Inglesa','Filosofia','Sociologia','Educação Física','Arte']};
+const courseData=[['💻','Tecnologia e programação','Lógica, programação, web e ferramentas digitais.'],['🌐','Inglês','Vocabulário, leitura, gramática e conversação.'],['📊','Administração e negócios','Gestão, empreendedorismo e projetos.'],['💰','Educação financeira','Orçamento, economia e investimentos simulados.'],['🧠','Matemática prática','Raciocínio lógico e resolução de problemas.'],['📝','Comunicação e escrita','Leitura, escrita e apresentação de ideias.']];
+const careers=[['🏢','Administrativa','Português, informática, matemática e administração.'],['⚖️','Tribunais','Português, direito e raciocínio lógico.'],['🏛️','Policial','Português, legislação, informática e conhecimentos específicos.'],['🏦','Bancária','Matemática, atendimento, informática e atualidades.'],['🎓','Educação','Conhecimentos pedagógicos e legislação educacional.'],['🧰','Técnica','Conteúdos técnicos conforme o cargo e o edital.']];
+const contestTopics=['Língua Portuguesa','Raciocínio lógico e Matemática','Informática','Direito Constitucional','Direito Administrativo','Administração Pública','Atualidades','Legislação específica'];
+function showOnboarding(){ $('onboarding').classList.remove('hidden');$('app').classList.add('hidden')}
+function updateProfileType(){}
+function createProfile(){
+ let name=$('newName').value.trim(),s=$('profileType'),opt=s.options[s.selectedIndex],mode=opt.value;
+ if(!name){$('onboardMsg').textContent='Digite um nome ou apelido para continuar.';return}
+ profile={name,mode,grade:mode==='school'?opt.text:null,goal:$('newGoal').value};
+ save('profile',profile);startApp();
+}
+function startApp(){
+ $('onboarding').classList.add('hidden');$('app').classList.remove('hidden');
+ $('welcome').textContent='Olá, '+profile.name+'!';
+ $('welcomeDesc').textContent=profile.mode==='school'?'Sua área escolar está organizada para '+profile.grade+'. Vamos evoluir um pouco a cada dia.':
+ profile.mode==='contest'?'Seu perfil está configurado para preparação de concursos.':
+ profile.mode==='courses'?'Seu espaço está pronto para explorar cursos livres, sem série escolar.':
+ 'Modo neutro ativado: conteúdos gerais, sem classificação por idade.';
+ $('school').classList.remove('hidden');
+ $('schoolIntro').textContent=profile.mode==='school'?'Matérias do '+profile.grade+'. Você também pode explorar outros anos.':'Explore as matérias por ano quando quiser; seu perfil não fica preso a uma série escolar.';
+ $('gradeSelect').value=profile.grade||'6º ano';
+ renderSubjects();renderCourses();renderCareers();renderTopics();renderPlans();initTracks();refreshStats();
+ go(profile.mode==='contest'?'contest':profile.mode==='courses'?'courses':'home');
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function go(id){if(id==='school')$('school').classList.remove('hidden');document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+
+function renderSubjects(){let grade=$('gradeSelect').value;if(!curricula[grade]){grade='6º ano';$('gradeSelect').value=grade;}let list=curricula[grade]||[];$('subjectList').innerHTML=list.map((s,i)=>`<button class="subjectbtn" onclick="openSubject('${s.replace(/'/g,"\\'")}',this)">${s}</button>`).join('')}
+function openSubject(subject,btn){document.querySelectorAll('.subjectbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');$('lessonCard').innerHTML=`<div class="eyebrow">Aula demonstrativa</div><h3>${subject}</h3><p class="muted">Esta trilha será construída com explicações curtas, exemplos e exercícios graduais. Para esta demonstração, responda à pergunta de compreensão.</p><p><b>Como você se sente em relação a este conteúdo?</b></p><label class="choice"><input type="radio" name="understand" value="3"> Entendi e consigo explicar</label><label class="choice"><input type="radio" name="understand" value="2"> Entendi uma parte, preciso praticar</label><label class="choice"><input type="radio" name="understand" value="1"> Ainda tenho dúvidas</label><button class="btn primary" onclick="recordLesson('${subject.replace(/'/g,"\\'")}')">Registrar minha análise</button><p id="lessonFeedback" class="small"></p>`}
+function recordLesson(subject){let val=document.querySelector('input[name=understand]:checked');if(!val){$('lessonFeedback').textContent='Escolha uma opção.';return}if(!completed.includes(subject+'|'+$('gradeSelect').value))completed.push(subject+'|'+$('gradeSelect').value);save('completed',completed);logs.push({subject,correct:Number(val.value)===3,kind:'aula',date:new Date().toLocaleDateString('pt-BR')});save('logs',logs);$('lessonFeedback').textContent=val.value==='3'?'Ótimo! Seu entendimento foi registrado.':'Registro feito. Inclua uma revisão e pratique mais exercícios deste assunto.';refreshStats()}
+function renderCourses(){$('courseTiles').innerHTML=courseData.map(c=>`<div class="tile"><div class="tileicon">${c[0]}</div><h3>${c[1]}</h3><p class="small">${c[2]}</p><span class="chip">Curso livre</span><button class="btn" onclick="alert('Trilha demonstrativa: o conteúdo completo será adicionado nas próximas versões.')">Explorar trilha</button></div>`).join('')}
+function renderCareers(){$('careerGrid').innerHTML=careers.map(c=>`<div class="tile"><div class="tileicon">${c[0]}</div><h3>Área ${c[1]}</h3><p class="small">${c[2]}</p><button class="btn" onclick="selectCareer('${c[1]}')">Ver trilha</button></div>`).join('')}
+function selectCareer(c){$('contestSubjects').innerHTML='<h3>Trilha: '+c+'</h3>'+contestTopics.map(t=>`<span class="chip">${t}</span>`).join('')+'<p class="small">A lista é introdutória. O edital oficial define os conteúdos exigidos para cada cargo.</p>'}
+function renderTopics(){$('contestSubjects').innerHTML=contestTopics.map(t=>`<div class="listitem"><span>${t}</span><span class="chip">Base comum</span></div>`).join('')}
+function answerContest(){let a=document.querySelector('input[name=cq]:checked');if(!a){$('contestFeedback').textContent='Selecione uma alternativa.';return}let ok=a.value==='d';logs.push({subject:'Língua Portuguesa',correct:ok,kind:'concurso',date:new Date().toLocaleDateString('pt-BR')});save('logs',logs);$('contestFeedback').textContent=ok?'Resposta correta! A frase não apresenta um adjetivo caracterizando os candidatos.':'Não foi dessa vez. A resposta correta é “Não há característica indicada”. Revise a diferença entre substantivo, verbo, advérbio e adjetivo.';refreshStats()}
+function addPlan(){let name=$('planName').value.trim(),minutes=Number($('planMinutes').value);if(!name||minutes<5){alert('Informe uma atividade e uma duração válida.');return}plans.push({name,day:$('planDay').value,minutes});save('plans',plans);$('planName').value='';renderPlans()}
+function renderPlans(){$('planList').innerHTML=plans.length?plans.map((p,i)=>`<div class="listitem"><div><b>${p.name}</b><div class="small">${p.day} • ${p.minutes} min</div></div><button class="btn ghost" onclick="removePlan(${i})">Remover</button></div>`).join(''):'<p class="muted">Seu cronograma ainda está vazio. Adicione a primeira sessão.</p>'}
+function removePlan(i){plans.splice(i,1);save('plans',plans);renderPlans()}
+function refreshStats(){let total=logs.length,correct=logs.filter(l=>l.correct).length;$('statDone').textContent=completed.length;$('statQuestions').textContent=logs.length;$('statAccuracy').textContent=total?Math.round(correct/total*100)+'%':'—'}
+function switchProfile(){if(confirm('Deseja voltar à tela inicial de perfil?'))showOnboarding()}
+updateProfileType();
+// Trilhas de dificuldade: cada área tem diagnóstico, aulas e critérios de avanço próprios.
+const levelNames=['Iniciante','Básico','Intermediário','Avançado'];
+const trackCatalog={
+ course:{
+  'Tecnologia e programação':['Lógica e pensamento computacional','Sequência de comandos','Variáveis e decisões','Pequeno projeto prático'],
+  'Inglês':['Vocabulário essencial','Frases simples','Leitura guiada','Compreensão de pequenos textos'],
+  'Administração e negócios':['Organização e planejamento','Noções de gestão','Finanças de um projeto','Plano de negócio inicial'],
+  'Educação financeira':['Orçamento pessoal','Receitas e despesas','Juros e inflação','Risco e diversificação'],
+  'Matemática prática':['Operações e estimativas','Frações e porcentagens','Proporções e problemas','Raciocínio aplicado'],
+  'Comunicação e escrita':['Ideias principais','Construção de parágrafos','Coesão e clareza','Texto argumentativo']
+ },
+ contest:{
+  'Administrativa':['Português básico e interpretação','Matemática e raciocínio lógico','Informática e administração pública','Revisão integrada e questões'],
+  'Tribunais':['Interpretação e gramática','Noções introdutórias de direito','Raciocínio lógico e informática','Revisão por questões'],
+  'Policial':['Português e interpretação','Raciocínio lógico e informática','Cidadania e noções de legislação','Revisão e questões por edital'],
+  'Bancária':['Matemática básica e porcentagem','Português e atendimento','Conhecimentos bancários introdutórios','Questões e revisão'],
+  'Educação':['Português e interpretação','Fundamentos da educação','Legislação educacional introdutória','Revisão e questões'],
+  'Técnica':['Fundamentos da área escolhida','Conceitos técnicos essenciais','Aplicação prática','Revisão conforme edital']
+ }
+};
+function trackStore(){return read('tracks',{});}
+function trackKey(type,name){return type+'::'+name;}
+function initTracks(){
+ let c=$('courseTrack'),t=$('contestTrack');
+ if(c)c.innerHTML=Object.keys(trackCatalog.course).map(x=>`<option>${x}</option>`).join('');
+ if(t)t.innerHTML=Object.keys(trackCatalog.contest).map(x=>`<option>${x}</option>`).join('');
+ renderTrack('course');renderTrack('contest');
+}
+function getTrackState(type,name){
+ let all=trackStore(),key=trackKey(type,name);
+ return all[key]||{level:0,done:[],diagnostic:null,attempts:0};
+}
+function saveTrackState(type,name,state){
+ let all=trackStore();all[trackKey(type,name)]=state;save('tracks',all);
+}
+function renderTrack(type){
+ let select=$(type==='course'?'courseTrack':'contestTrack');
+ let panel=$(type==='course'?'courseTrackPanel':'contestTrackPanel');
+ if(!select||!panel||!select.value)return;
+ let name=select.value, lessons=trackCatalog[type][name], state=getTrackState(type,name);
+ let done=state.done.filter(x=>x.level===state.level).length;
+ let pct=Math.round(done/lessons.length*100);
+ panel.innerHTML=`<div class="row between" style="margin-top:15px"><div><span class="chip">Nível atual</span><h3>${levelNames[state.level]}</h3></div><span class="chip">${state.level+1} de 4</span></div>
+ <div class="bar"><i style="width:${pct}%"></i></div><p class="small">${done} de ${lessons.length} aulas concluídas neste nível.</p>
+ <div class="grid2" style="margin-top:12px">${levelNames.map((n,i)=>`<div class="tile"><b>${i+1}. ${n}</b><p class="small">${i<state.level?'Concluído':i===state.level?'Nível atual':'Bloqueado até concluir o nível anterior'}</p></div>`).join('')}</div>
+ <div class="sectionhead"><div><h3>Aulas obrigatórias</h3><p class="small">Conclua todas para liberar a avaliação de avanço.</p></div></div>
+ ${lessons.map((l,i)=>{let isDone=state.done.some(x=>x.level===state.level&&x.lesson===i);return `<div class="listitem"><div><b>${i+1}. ${l}</b><div class="small">${isDone?'Aula concluída':'Aula pendente'}</div></div><button class="btn ${isDone?'ghost':'primary'}" ${isDone?'disabled':''} onclick="completeTrackLesson('${type}','${name.replace(/'/g,"\\'")}',${i})">${isDone?'Concluída':'Concluir aula'}</button></div>`}).join('')}
+ ${done===lessons.length?`<div class="card" style="margin-top:14px"><h3>Avaliação de nível</h3><p class="small">Responda à verificação. Você precisa de pelo menos 70% para avançar. Se não alcançar, poderá revisar e tentar novamente.</p><p><b>${trackQuestion(type,state.level).q}</b></p>${trackQuestion(type,state.level).opts.map((o,i)=>`<label class="choice"><input type="radio" name="trackAnswer" value="${i}"> ${o}</label>`).join('')}<button class="btn primary" onclick="evaluateTrack('${type}','${name.replace(/'/g,"\\'")}')">Enviar avaliação</button><p id="trackFeedback" class="small"></p></div>`:''}
+ ${state.diagnostic!==null?`<p class="success">Última avaliação: ${state.diagnostic}% de aproveitamento.</p>`:''}`;
+}
+function completeTrackLesson(type,name,index){
+ let s=getTrackState(type,name);
+ if(!s.done.some(x=>x.level===s.level&&x.lesson===index))s.done.push({level:s.level,lesson:index});
+ saveTrackState(type,name,s);renderTrack(type);
+}
+function trackQuestion(type,level){
+ const bank=[
+  {q:'Ao iniciar um assunto novo, qual é a melhor primeira atitude?',opts:['Identificar conceitos básicos e exemplos','Decorar tudo sem compreender','Pular direto para questões difíceis'],a:0},
+  {q:'Quando você já entende os conceitos básicos, o próximo passo mais útil é:',opts:['Parar de estudar','Resolver exercícios e explicar o raciocínio','Recomeçar sempre do zero'],a:1},
+  {q:'Em uma questão mais complexa, o que demonstra domínio?',opts:['Escolher ao acaso','Aplicar conceitos e justificar a resposta','Ignorar os dados do enunciado'],a:1},
+  {q:'Como manter um nível avançado de aprendizagem?',opts:['Evitar revisar','Praticar problemas novos, analisar erros e revisar','Estudar somente o que já sabe'],a:1}
+ ];
+ return bank[Math.min(level,3)];
+}
+function evaluateTrack(type,name){
+ let chosen=document.querySelector('input[name=trackAnswer]:checked'),feedback=$('trackFeedback');
+ if(!chosen){feedback.textContent='Escolha uma alternativa.';return}
+ let s=getTrackState(type,name),q=trackQuestion(type,s.level),ok=Number(chosen.value)===q.a;
+ s.attempts=(s.attempts||0)+1;s.diagnostic=ok?100:0;
+ saveTrackState(type,name,s);
+ if(ok){
+  if(s.level<3){s.level++;s.diagnostic=100;saveTrackState(type,name,s);feedback.textContent='Muito bem! Você atingiu o critério desta avaliação e avançou para '+levelNames[s.level]+'.';}
+  else{feedback.textContent='Excelente! Você concluiu a trilha demonstrativa até o nível Avançado.';}
+ }else{feedback.textContent='Ainda não avançou. Revise as aulas concluídas e tente novamente. Isso faz parte do aprendizado.';}
+ renderTrack(type);
+}
+
+
+const PREF_KEY='prumo_preferences_v1';
+const PALETTES={
+ 'blue-electric':{a:'#087cff',b:'#42c7ff',deep:'#082d50',mid:'#0d4776',line:'#267bb4',name:'Azul elétrico'},
+ 'blue-cyan':{a:'#00a9c7',b:'#62efff',deep:'#063b4b',mid:'#08677b',line:'#159bb2',name:'Azul ciano'},
+ 'blue-dark':{a:'#315b91',b:'#6e9ed0',deep:'#10243c',mid:'#193a5d',line:'#3d6288',name:'Azul escuro'},
+ 'red-wine':{a:'#8f294b',b:'#d66a83',deep:'#351626',mid:'#64243b',line:'#93435d',name:'Vinho'},
+ 'red-light':{a:'#d9435d',b:'#ff8998',deep:'#401a29',mid:'#792c40',line:'#b84a61',name:'Vermelho claro'},
+ 'red-soft':{a:'#f06f7e',b:'#ffb0b8',deep:'#4b2028',mid:'#8a3b49',line:'#c76b78',name:'Rosa avermelhado'},
+ 'yellow-gold':{a:'#bd8a16',b:'#f2cf62',deep:'#3e3010',mid:'#70551a',line:'#a98735',name:'Dourado'},
+ 'yellow-bright':{a:'#e0ad18',b:'#ffe36b',deep:'#40340d',mid:'#77601a',line:'#b89a35',name:'Amarelo vivo'},
+ 'yellow-soft':{a:'#e6c66c',b:'#fff0b5',deep:'#40371d',mid:'#756437',line:'#b6a36b',name:'Amarelo suave'}
+};
+function getPrefs(){try{return JSON.parse(localStorage.getItem(PREF_KEY))||{language:'pt-BR',palette:'blue-electric',accent:'#087cff'}}catch(e){return {language:'pt-BR',palette:'blue-electric',accent:'#087cff'}}}
+function savePrefs(p){localStorage.setItem(PREF_KEY,JSON.stringify(p))}
+function applyPalette(pal){
+ const root=document.documentElement, v=pal||PALETTES['blue-electric'];
+ root.style.setProperty('--accent',v.a);root.style.setProperty('--accent2',v.b);
+ root.style.setProperty('--theme-deep',v.deep);root.style.setProperty('--theme-mid',v.mid);root.style.setProperty('--theme-line',v.line);
+ const picker=$('accentPicker');if(picker)picker.value=v.a;
+ const status=$('paletteStatus');if(status)status.textContent='Paleta '+v.name+' selecionada.';
+}
+function setPalette(key){const p=getPrefs(),pal=PALETTES[key]||PALETTES['blue-electric'];p.palette=key;p.accent=pal.a;savePrefs(p);applyPalette(pal);}
+function setAccent(color){const p=getPrefs();p.palette='custom';p.accent=color;savePrefs(p);const pal={a:color,b:color,deep:'#102b45',mid:'#174568',line:color,name:'personalizada'};applyPalette(pal);}
+
+const uiText={en:{home:'Overview',school:'School',courses:'Courses',contest:'Exam prep',planner:'Schedule',settings:'Settings',config:'Settings'},es:{home:'Resumen',school:'Escuela',courses:'Cursos',contest:'Exámenes',planner:'Horario',settings:'Ajustes',config:'Configuración'}};
+function setLanguage(lang){const p=getPrefs();p.language=lang;savePrefs(p);document.documentElement.lang=lang;const labels=uiText[lang];document.querySelectorAll('[data-page]').forEach(b=>{const label=labels&&labels[b.dataset.page];if(!label)return;const icon=b.querySelector('b,span');if(icon){const keep=icon.outerHTML;b.innerHTML=keep+label;}else b.textContent=label;});if($('settings'))$('settings').querySelector('h1').textContent=labels?labels.config:'Configurações';}
+function enableNotifications(){const out=$('notifyStatus');if(!('Notification' in window)){out.textContent='Este navegador não oferece suporte a notificações.';return;}Notification.requestPermission().then(p=>{out.textContent=p==='granted'?'Permissão concedida. O navegador poderá exibir notificações quando acionadas.':'Permissão não concedida.';});}
+function applyPreferences(){const p=getPrefs();if(p.palette==='custom')setAccent(p.accent||'#087cff');else applyPalette(PALETTES[p.palette]||PALETTES['blue-electric']);const l=$('languageSelect');if(l)l.value=p.language;if(p.language!=='pt-BR')setLanguage(p.language);}
+
+if(profile)startApp();else showOnboarding();
+applyPreferences();
+</script></body></html>
